@@ -12995,10 +12995,16 @@ margin-right: 5px !important;
 .A320-168Y .seat_sheet li:nth-of-type(2) a,
 .A320-168Y .seat_sheet li:nth-of-type(3) a{
 	height: 42px;
-	margin-left: 12px;
-	margin-right: 12px;
 	background-color: #af4de7;
 	border-bottom: 3px solid #871bc5;
+}
+
+/* 좌석 좌우 여백 - a의 margin은 JS 좌표 계산(.position())에서 제외되므로 부모 span의 padding으로 처리 */
+.A320-168Y .seat_sheet li:nth-of-type(1) > span:not(.hallway),
+.A320-168Y .seat_sheet li:nth-of-type(2) > span:not(.hallway),
+.A320-168Y .seat_sheet li:nth-of-type(3) > span:not(.hallway){
+	padding-left: 12px;
+	padding-right: 12px;
 }
 
 .A320-168Y .seat_sheet li:nth-of-type(1) a.seat_active::after,
