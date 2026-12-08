@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+  <title>NAVERPAY-DEMO - 항공권 부가서비스 구매</title>
+  <link rel="stylesheet" href="./resource/naverpay.css">
+</head>
+<body>
+  <div class="npay_wrap">
+
+    <!-- 예약 정보 -->
+    <table class="npay_tbl">
+      <tbody>
+        <tr>
+          <th scope="row">예약번호</th>
+          <td>
+            <div class="npay_rsv">
+              <select id="airline" title="항공사 선택">
+                <option value="" selected>항공사 선택</option>
+                <option value="7C">제주항공(7C)</option>
+                <option value="TW">티웨이항공(TW)</option>
+                <option value="LJ">진에어(LJ)</option>
+                <option value="WE">파라타항공(WE)</option>
+                <option value="ZE">이스타항공(ZE)</option>
+                <option value="BX">에어부산(BX)</option>
+                <option value="RS">에어서울(RS)</option>
+                <option value="YP">에어프리미아(YP)</option>
+              </select>
+              <input type="text" id="rsvNo"placeholder="예약번호"
+                     autocomplete="off" autocapitalize="characters" spellcheck="false" title="예약번호 (영문 대문자, 숫자 최대 7자)">
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">구간</th>
+          <td>
+            <div class="npay_blur" aria-hidden="true">
+              <p class="npay_route">인천(ICN)<span class="arrow">→</span>도쿄(NRT)</p>
+              <p class="npay_sub">출국일 : 2026.07.28(화) 13:20<span class="dot">·</span><span class="c_purple">예약확정</span></p>
+              <p class="npay_sub">탑승인원 : 1명<span class="dot">·</span>좌석등급 : 일반석</p>
+              <p class="npay_sub">항공사 예약번호 : (7C) ID6K7T
+                <span class="npay_copy"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#666" stroke-width="1.2"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><path d="M8 4V2.5a1 1 0 0 0-1-1H2.5a1 1 0 0 0-1 1V7a1 1 0 0 0 1 1H4"/></svg></span>
+              </p>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">예약일</th>
+          <td><span class="npay_blur" aria-hidden="true">2026.07.20(월) 11:31</span></td>
+        </tr>
+        <tr>
+          <th scope="row">예약상태</th>
+          <td><span class="npay_blur c_blue" aria-hidden="true">예약확정</span></td>
+        </tr>
+        <tr>
+          <th scope="row">요금상태</th>
+          <td><span class="npay_blur c_blue" aria-hidden="true">요금확정</span></td>
+        </tr>
+        <tr>
+          <th scope="row">결제상태</th>
+          <td><span class="npay_blur c_blue" aria-hidden="true">결제완료</span></td>
+        </tr>
+        <tr>
+          <th scope="row">발권상태</th>
+          <td><span class="npay_blur c_teal" aria-hidden="true">발권중</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 하단 버튼 (그림용, 클릭 안 됨) -->
+    <div class="npay_btns" aria-hidden="true">
+      <span class="npay_btn">항공사 마일리지 적립</span>
+      <span class="npay_btn">좌석지정/수하물/기내식 구매</span>
+      <span class="npay_btn is_blue">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="4.5" width="9" height="9" rx="1"/><path d="M5 4.5V2.5h8.5v8.5h-2"/><path d="M4.5 8h5M4.5 10.5h3.5"/></svg>
+        E-티켓(전자 항공권) 출력/영수증 확인
+      </span>
+    </div>
+
+    <!-- 좌석 구매 배너 (URL은 resource/naverpay.js 의 SEAT_BUY_URL) -->
+    <a href="javascript:;" id="seatBuyLink" class="npay_banner">
+      <picture>
+        <source media="(max-width: 480px)" srcset="./resource/npay_img_mo.jpg">
+        <img src="./resource/npay_img_pc.jpg" alt="AI 좌석 추천 - 좌석 구매하기">
+      </picture>
+    </a>
+
+  </div>
+  <script src="./resource/naverpay.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+@charset "utf-8";
+
+/* ===== Font : Pretendard (CDN) ===== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+/* ===== Reset ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #fff; }
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #222;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; border: 0; }
+button, input, select { font: inherit; color: inherit; }
+
+/* ===== index.html ===== */
+.npay_menu {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+.npay_menu_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  max-width: 100%;
+  height: 100px;
+  padding: 10px 20px;
+  white-space: nowrap;
+  border: 1px solid #03c75a;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+  text-align: center;
+  color: #03c75a;
+  transition: background .15s, color .15s;
+}
+.npay_menu_btn:hover,
+.npay_menu_btn:focus-visible { background: #03c75a; color: #fff; }
+
+/* ===== purchase.html ===== */
+.npay_wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* 예약 정보 테이블 */
+.npay_tbl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 2px solid #ccc;
+}
+.npay_tbl th,
+.npay_tbl td {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 14px 14px;
+  vertical-align: middle;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.npay_tbl th {
+  width: 105px;
+  background: #f7f7f7;
+  font-weight: 500;
+  color: #333;
+}
+.npay_tbl td { color: #222; }
+
+/* 예약번호 : 항공사 선택 + 예약번호 입력 */
+.npay_rsv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.npay_rsv select,
+.npay_rsv input {
+  height: 36px;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.npay_rsv select {
+  min-width: 150px;
+  padding: 0 30px 0 10px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+.npay_rsv input {
+  width: 150px;
+  padding: 0 10px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.npay_rsv input::placeholder { color: #aaa; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.npay_rsv select:focus,
+.npay_rsv input:focus { border-color: #03c75a; }
+
+/* 블러 처리 텍스트 */
+.npay_blur {
+  filter: blur(4px);
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+.npay_route { font-weight: 600; font-size: 15px; }
+.npay_route .arrow { margin: 0 4px; }
+.npay_sub { color: #555; font-size: 13px; }
+.npay_sub .dot { margin: 0 5px; color: #bbb; }
+.npay_copy { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 2px; border: 1px solid #ddd; border-radius: 3px; line-height: 0; }
+.c_purple { color: #6a3fc8; font-weight: 500; }
+.c_blue   { color: #3c6fe0; }
+.c_teal   { color: #1fa58a; }
+
+/* 하단 버튼 (그림용 - 클릭 안 됨) */
+.npay_btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.npay_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  color: #333;
+  pointer-events: none;
+  cursor: default;
+}
+.npay_btn.is_blue { border-color: #3c6fe0; color: #3c6fe0; }
+
+/* 좌석 구매 배너 */
+.npay_banner {
+  display: block;
+  margin-top: 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.npay_banner img { width: 100%; height: auto; }
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  .npay_wrap { padding: 16px 12px 32px; }
+  .npay_tbl th { width: 76px; padding: 12px 8px 12px 10px; font-size: 13px; }
+  .npay_tbl td { padding: 12px 8px; font-size: 13px; }
+  /* 항공사 + 예약번호 한 줄 유지 */
+  .npay_rsv { flex-wrap: nowrap; }
+  .npay_rsv select { flex: 1 1 auto; min-width: 0; padding: 0 24px 0 8px; font-size: 13px; background-position: right 8px center; }
+  .npay_rsv input { flex: 0 0 92px; width: 92px; padding: 0 8px; font-size: 13px; }
+}
