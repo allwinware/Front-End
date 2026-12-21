@@ -6409,7 +6409,8 @@
    - 검은 헤더 → 연회색, 굵은 글씨(인라인 700/800) → 보통 굵기
    - 어드민 마크업은 그대로 두고 .agree_v1 안에서만 덮어씀 (card.html 영향 없음)
    ======================================================================== */
-.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl){
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl){
 	width: 100%;
 	margin: 0;
 	border-collapse: collapse;
@@ -6417,7 +6418,9 @@
 	background-color: #fff;
 }
 .creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th,
-.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td{
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td,
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th,
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td{
 	padding: 8px 6px;
 	border: 1px solid #e5e5e5;
 	background-color: #fff;
@@ -6432,62 +6435,74 @@
 	word-break: keep-all;
 }
 /* 구분 헤더(변경/환불/유의사항 등) - 검은 배경 대신 연회색 */
-.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th[scope="colgroup"]{
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th[scope="colgroup"],
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th[scope="colgroup"]{
 	background-color: #f5f5f6;
 	font-family: 'PretendardSB';
 	color: #222;
 }
 /* 목록이 들어가는 칸은 왼쪽 정렬 */
-.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan]{
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan],
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan]{
 	padding: 8px 10px;
 	text-align: left;
 }
 /* 표 아래 안내 줄(colspan=4, 인라인 padding 0) - 테두리 없이 */
-.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan="4"]{
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan="4"],
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan="4"]{
 	border: 0;
 	background-color: transparent;
 	color: #888;
 }
-.creditcard.newui .agree_v1 .agree_v1_con table b{
+.creditcard.newui .agree_v1 .agree_v1_con table b,
+.mypagecs_agree.agree_v1 .agree_v1_con table b{
 	font-family: 'PretendardSB';
 	font-weight: normal;
 }
 /* 빨간 강조(인라인 rgb(255,0,0)) : 어드민 색상 그대로 빨간색 유지 (주황 변경 안 함) */
 /* <span 빨간색><b>불가</b></span> 순서일 때도 b 가 #222 로 덮이지 않고 빨간색 유지 */
-.creditcard.newui .agree_v1 .agree_v1_con [style*="color: rgb(255, 0, 0)"] b{
+.creditcard.newui .agree_v1 .agree_v1_con [style*="color: rgb(255, 0, 0)"] b,
+.mypagecs_agree.agree_v1 .agree_v1_con [style*="color: rgb(255, 0, 0)"] b{
 	color: inherit;
 }
 /* 안내 목록 */
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list{
 	padding-bottom: 0;
 	font-size: 12px;
 	line-height: 18px;
 	color: #666;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list li{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list li,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list li{
 	padding: 6px 0 0 8px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list li:before{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list li:before,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list li:before{
 	top: 14px;
 	background-color: #888;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list ul li:before{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list ul li:before,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list ul li:before{
 	top: 6px;
 	background-color: transparent;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list p{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list p,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list p{
 	padding-top: 6px;
 	font-family: 'PretendardR';
 	color: #666;
 }
 /* 표 다음 목록 간격 (table-wrap / 제주항공 규정) */
 .creditcard.newui .agree_v1 .agree_v1_con table + .notification-list,
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list + table{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list + table,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list + table{
 	margin: 6px 0 10px;
 }
 
 /* 약관 동의 v1 - 어드민 소제목(h4.notification-title) : 다른 소제목(적용 기준 등)과 같은 모양으로 */
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title{
 	margin-top: 14px;
 	padding: 0;
 	background: none;
@@ -6497,49 +6512,58 @@
 	line-height: 18px;
 	color: #222;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title:first-child{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title:first-child,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title:first-child{
 	margin-top: 0;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title .ico{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title .ico,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title .ico{
 	display: none;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child{
 	padding-top: 3px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child:before{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child:before,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title + .notification-list li:first-child:before{
 	top: 11px;
 }
 
 /* 약관 동의 v1 - 어드민 안내 문단(p.notification-text) : 목록과 같은 톤 + 간격 */
-.creditcard.newui .agree_v1 .agree_v1_con .notification-text{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-text,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-text{
 	font-family: 'PretendardR';
 	font-size: 12px;
 	line-height: 18px;
 	color: #666;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-text{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-title + .notification-text,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-title + .notification-text{
 	margin-top: 3px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-list + .notification-text{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-list + .notification-text,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-list + .notification-text{
 	margin-top: 10px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con .notification-text + .table-wrap{
+.creditcard.newui .agree_v1 .agree_v1_con .notification-text + .table-wrap,
+.mypagecs_agree.agree_v1 .agree_v1_con .notification-text + .table-wrap{
 	margin-top: 8px;
 }
 
 /* 약관 동의 v1 - 어드민 제목 <p><b><span style="font-size: 11pt;"><u>[ 제목 ]</u></span></b></p><br>
    인라인 11pt(약 14.7px) → 13px, 제목 뒤 <br> 대신 일정 간격 */
-.creditcard.newui .agree_v1 .agree_v1_con [style*="font-size: 11pt"]{
+.creditcard.newui .agree_v1 .agree_v1_con [style*="font-size: 11pt"],
+.mypagecs_agree.agree_v1 .agree_v1_con [style*="font-size: 11pt"]{
 	font-size: 13px !important;
 	line-height: 19px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con p + br{
-	display: none;
-}
-.creditcard.newui .agree_v1 .agree_v1_con p + br + *{
+
+.creditcard.newui .agree_v1 .agree_v1_con p + br + *,
+.mypagecs_agree.agree_v1 .agree_v1_con p + br + *{
 	margin-top: 8px;
 }
-.creditcard.newui .agree_v1 .agree_v1_con p + br + .notification-list{
+.creditcard.newui .agree_v1 .agree_v1_con p + br + .notification-list,
+.mypagecs_agree.agree_v1 .agree_v1_con p + br + .notification-list{
 	margin-top: 2px; /* 목록 첫 줄 padding-top 6px 포함 8px */
 }
 
@@ -6551,18 +6575,126 @@
    % 로 지정된 col 은 그대로 유지
    ========================================================================== */
 /* 기본 : 5열 이상 등은 균등 분할 */
-.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]{
+.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"],
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]{
 	width: auto !important;
 }
 .creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(2),
-.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(2) ~ col{
+.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(2) ~ col,
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(2),
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(2) ~ col{
 	width: 50% !important;
 }
 .creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(3),
-.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(3) ~ col{
+.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(3) ~ col,
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(3),
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(3) ~ col{
 	width: 33.333% !important;
 }
 .creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(4),
-.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(4) ~ col{
+.creditcard.newui .agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(4) ~ col,
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(4),
+.mypagecs_agree.agree_v1 .agree_v1_con col[style*="px"]:first-child:nth-last-child(4) ~ col{
 	width: 25% !important;
+}
+
+/* --------------------------------------------------------------------------
+   요금규정 및 약관동의 v1 - colgroup 없는 어드민 표 보정
+   <colgroup> 없이 2열 표에 colspan="4" 가 섞이면 브라우저가 4열로 계산해
+   표 내용이 왼쪽 절반만 차지함 → 이런 표만 자동 너비로 바꾸고,
+   한 줄의 칸 개수에 맞춰 균등 분할 (2칸=50%, 3칸=33.333%, 4칸=25%)
+   -------------------------------------------------------------------------- */
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)){
+	table-layout: auto;
+}
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(2),
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(2) ~ *,
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(2),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(2) ~ *{
+	width: 50%;
+}
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(3),
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(3) ~ *,
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(3),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(3) ~ *{
+	width: 33.333%;
+}
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(4),
+.creditcard.newui .agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(4) ~ *,
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(4),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl):not(:has(col)) tr > :first-child:nth-last-child(4) ~ *{
+	width: 25%;
+}
+
+/* ========================================================================
+   마이페이지 취소/환불 v1 (mypage_cs.html)
+   - 카드 입력정보: 검은 띠 대신 card.html 결제하기와 같은 흰 바탕·주황 포인트
+   - 약관 동의: card.html 약관 동의(.agree_v1)와 같은 방식, 화면 안 여백만 조정
+   ======================================================================== */
+.card_airseoul.card_v1{
+	padding: 0 0 16px;
+	box-shadow: none;
+	border: 1px solid #e5e5e5;
+	border-radius: 12px;
+	background-color: #fff;
+	overflow: hidden;
+}
+.card_airseoul.card_v1 .card_input_airseoul{
+	margin-bottom: 10px;
+	padding: 16px 14px 12px;
+	border: 0; /* 회색 배경이 구분 역할을 하므로 아래 선 없음 */
+	border-radius: 0;
+	background-color: #f5f5f6;
+	color: #222;
+	font-size: 15px;
+	line-height: 20px;
+}
+.card_airseoul.card_v1 .card_input_airseoul span{
+	display: none;
+}
+.card_airseoul.card_v1 .forms_li_title{
+	color: #666;
+}
+.card_airseoul.card_v1 .card_airseoul_import{
+	margin: 16px 14px 0;
+	padding: 12px;
+	border-radius: 8px;
+	background-color: #fff6f1;
+}
+.card_airseoul.card_v1 .card_airseoul_import div:nth-child(1){
+	color: #f5581a;
+	font-size: 14px;
+	align-items: center;
+}
+.card_airseoul.card_v1 .card_airseoul_import div:nth-child(2){
+	color: #555;
+}
+.mypagecs_agree.agree_v1{
+	margin-top: 20px;
+	padding: 20px 0 0;
+	border-top: 1px solid #ddd;
+}
+.mypagecs_agree.agree_v1 .agree_v1_row .agree_v1_chk + label{
+	font-size: 13px;
+}
+.mypagecs_agree.agree_v1 .agree_v1_box table{
+	width: 100%;
+}
+/* 표: card.html 약관 표 규칙을 그대로 같이 씀(위 "어드민 include 표 디자인 통일" 블록).
+   어드민에서 불러온 표도 같은 모양. 표 아래 안내 줄(colspan=4)만 테두리·여백 유지 */
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr th:not([scope="colgroup"]),
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td{
+	color: #666; /* card.html 취소/환불규정 본문 글자색 */
+}
+.mypagecs_agree.agree_v1 .agree_v1_con table:not(.agree_v1_fee_tbl) tr td[colspan="4"]{
+	padding: 8px 10px !important; /* 어드민 인라인 padding: 15px 0 무시 */
+	border: 1px solid #e5e5e5;
+	background-color: #fff;
+	color: #666;
+}
+.pay_pay .pay_ment_btn2.is-disabled{
+	background-color: #e9eaec;
+	color: #aaa;
+	cursor: default;
 }
